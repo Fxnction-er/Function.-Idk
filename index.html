@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hapniwyir Countdown 2027</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #050520, #202080);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 15vh;
+}
+
+h1 {
+  font-size: 40px;
+  color: #ffdd55;
+}
+
+#timer {
+  font-size: 35px;
+  font-weight: bold;
+  margin: 35px 0;
+}
+
+p {
+  font-size: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎆 HAPNIWYIR 2027 🎆</h1>
+
+<p>Countdown to the New Year!</p>
+
+<div id="timer">Loading...</div>
+
+<p id="message">Get ready for 2027!</p>
+
+<script>
+const target = new Date("2027-01-01T00:00:00+08:00");
+
+function countdown() {
+  const now = new Date();
+  const difference = target - now;
+
+  if (difference <= 0) {
+    document.getElementById("timer").innerHTML =
+      "🎉 HAPPY NEW YEAR! 🎉";
+
+    document.getElementById("message").innerHTML =
+      "WELCOME TO 2027!";
+
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(difference / 3600000) % 24;
+  const minutes = Math.floor(difference / 60000) % 60;
+  const seconds = Math.floor(difference / 1000) % 60;
+
+  document.getElementById("timer").innerHTML =
+    days + "d " + hours + "h " +
+    minutes + "m " + seconds + "s";
+}
+
+countdown();
+setInterval(countdown, 1000);
+</script>
+
+</body>
+</html>
